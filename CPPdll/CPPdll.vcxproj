@@ -171,11 +171,22 @@
   <ItemGroup>
     <ClCompile Include="CPPdll.cpp" />
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(ExporterPath)'==''">
     <ProjectReference Include="..\Exporter\Exporter.csproj">
       <Project>{454a1baa-fc84-4fe4-a39d-4149a77cd306}</Project>
     </ProjectReference>
   </ItemGroup>
+  <!-- Used by build.ps1: reference a prebuilt Exporter.dll and an extra lib dir (generated mscoree.lib) -->
+  <ItemGroup Condition="'$(ExporterPath)'!=''">
+    <Reference Include="Exporter">
+      <HintPath>$(ExporterPath)</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(ExtraLibDir)'!=''">
+    <Link>
+      <AdditionalLibraryDirectories>$(ExtraLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
